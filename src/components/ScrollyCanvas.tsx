@@ -2,7 +2,7 @@
 
 import { useRef, useEffect, useState } from "react";
 import { motion, useScroll, useTransform, useSpring, useInView } from "framer-motion";
-import SportOracle from "./SportOracle";
+import BundesligaEngine from "./BundesligaEngine";
 import { useImageSequence } from "@/utils/useImageSequence";
 
 const FRAME_COUNT = 120; // 120 frames in the sequence
@@ -136,18 +136,25 @@ export default function ScrollyCanvas() {
         };
     }, [smoothProgress, images, isLoading, error]);
 
-    // --- Typography Sync ---
+    // --- Typography Sync (REORDERED) ---
+    // 0-20%: Headline Fade Out 
+    // 20-45%: Feature 1 (Semantic) Fade In/Out
+    // 45-70%: Feature 3 (Rank Mastery) Fade In/Out (Moved UP)
+    // 70-100%: Feature 2 (Oracle) Fade In (Moved to BOTTOM)
+
     const opacityHeadline = useTransform(scrollYProgress, [0, 0.15], [1, 0]);
     const yHeadline = useTransform(scrollYProgress, [0, 0.15], [0, -50]);
 
     const opacityF1 = useTransform(scrollYProgress, [0.15, 0.25, 0.35, 0.45], [0, 1, 1, 0]);
     const yF1 = useTransform(scrollYProgress, [0.15, 0.45], [50, -50]);
 
-    const opacityF2 = useTransform(scrollYProgress, [0.45, 0.55, 0.65, 0.75], [0, 1, 1, 0]);
-    const yF2 = useTransform(scrollYProgress, [0.45, 0.75], [50, -50]);
+    // Rank Mastery (Feature 3) - NOW SECOND FEATURE
+    const opacityF3 = useTransform(scrollYProgress, [0.45, 0.55, 0.60, 0.70], [0, 1, 1, 0]);
+    const yF3 = useTransform(scrollYProgress, [0.45, 0.70], [50, -50]);
 
-    const opacityF3 = useTransform(scrollYProgress, [0.75, 0.85, 1], [0, 1, 1]);
-    const yF3 = useTransform(scrollYProgress, [0.75, 1], [50, 0]);
+    // Oracle (Feature 2) - NOW LAST FEATURE (The Finale)
+    const opacityF2 = useTransform(scrollYProgress, [0.70, 0.80, 1], [0, 1, 1]);
+    const yF2 = useTransform(scrollYProgress, [0.70, 1], [50, 0]);
 
     const blurAmount = useTransform(scrollYProgress, [0, 1], ["2px", "0px"]);
 
@@ -185,22 +192,7 @@ export default function ScrollyCanvas() {
                     <p className="mt-2 text-white/40 font-light">Deep context understanding.</p>
                 </motion.div>
 
-                {/* FEATURE 2 */}
-                <motion.div
-                    className="absolute z-10 w-full flex flex-col items-center justify-center pointer-events-none px-4"
-                    style={{ opacity: opacityF2, y: yF2 }}
-                >
-                    <h2 className="text-4xl md:text-6xl font-extralight tracking-tight text-white/90 mb-8">
-                        Predictive Sport Oracle
-                    </h2>
-                    <p className="mt-2 text-white/40 font-light mb-12">Forecasting virality before it happens.</p>
-
-                    <div className="pointer-events-auto w-full">
-                        <SportOracle />
-                    </div>
-                </motion.div>
-
-                {/* FEATURE 3 */}
+                {/* FEATURE 3 (Rank Mastery) - Now 2nd */}
                 <motion.div
                     className="absolute z-10 text-center pointer-events-none px-4"
                     style={{ opacity: opacityF3, y: yF3 }}
@@ -209,6 +201,16 @@ export default function ScrollyCanvas() {
                         Rank Mastery
                     </h2>
                     <p className="mt-2 text-white/40 font-light">Dominate the algorithm.</p>
+                </motion.div>
+
+                {/* FEATURE 2 (Oracle) - Now Last */}
+                <motion.div
+                    className="absolute z-10 w-full flex flex-col items-center justify-center px-4"
+                    style={{ opacity: opacityF2, y: yF2 }}
+                >
+                    <div className="pointer-events-auto w-full">
+                        <BundesligaEngine />
+                    </div>
                 </motion.div>
             </div>
         </div>

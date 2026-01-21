@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SensAI: Video SEO & Predictive Intelligence
 
-## Getting Started
+A "Cognitive Luxury" experience for Video SEO and Sports Prediction, built with Next.js 15, Tailwind CSS, and Framer Motion.
 
-First, run the development server:
+## 10x "Deep Intelligence" Architecture
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The system decouples prediction into three autonomous agents:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Agent A: The Historian (Structured Data)
+*   **Source**: Sportmonks / Goalserve API.
+*   **Focus**: xG, Injury Status, H2H, Referee Bias.
+*   **Logic**: Poisson distribution & Elo ratings for "Base Probability".
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Agent B: The Sentinel (Unstructured "Vibe" Scrap (Structured Data)ing)
+*   **Source**: Real-time scraping (Kicker, Bild, Sky Sport DE, r/bundesliga).
+*   **Focus**: Tactical Noise, Manager Pressure, Locker Room Morale.
+*   **Tech**: Scrapy + LLM (GPT-4o/Gemini) for "Contextual Sentiment Analysis".
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Agent C: The Oracle (The Algorithm)
+*   **Logic**: Bayesian Updating. Combines Historian's Base Probability with Sentinel's Morale Score.
+*   **Output**: Confidence Interval & Kelly Criterion "Optimal Stake".
 
-## Learn More
+## Tech Stack
+*   **Framework**: Next.js 15 (App Router)
+*   **Styling**: Tailwind CSS v3.4 (Matte Charcoal #121212 Theme)
+*   **Animation**: Framer Motion (Scroll-linked Canvas)
+*   **Scroll**: Lenis (Weighted/Luxury Feel)
+*   **Visuals**: HTML5 Canvas (Image Sequences & Procedural Particles)
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Development
+1.  `npm install`
+2.  `npm run dev`
+3.  Add image sequences to `public/sequence/`.
